@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MySQL - SQLite - MongoDB</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Tout savoir sur les Bases de Données</h1>
+            <p>MySQL • SQLite • MongoDB</p>
+        </header>
+        <section class="section">
+            <h2>1. MySQL : Le Standard Relationnel Client-Serveur</h2>
+            <h3>Définition</h3>
+            <p>
+                MySQL est un Système de Gestion de Base de Données Relationnelle (SGBDR) open-source.
+                Il organise les données dans des tables rigides (colonnes et lignes) liées entre elles
+                par des relations mathématiques (clés étrangères).
+            </p>
+            <h3>Fonctionnement concret</h3>
+            <p>
+                Il utilise une architecture Client-Serveur. Le moteur de base de données tourne comme un
+                processus indépendant (un démon). L'application (le client) communique avec lui via le réseau
+                (protocole TCP/IP, port 3306). Le serveur gère la file d'attente des requêtes et l'accès concurrent
+                aux fichiers de données.
+            </p>
+            <h3>Utilité dans la conception d'applications</h3>
+            <p>
+                Il sert de cerveau central pour les données structurées. Il est indispensable pour garantir
+                l'intégrité des données (ex: ne pas pouvoir supprimer un client s'il a encore des commandes en cours).
+            </p>
+            <h3>Quand l'utiliser spécialement ?</h3>
+            <p>
+                Choisissez MySQL lorsque vous avez besoin de transactions complexes (ACID) et que plusieurs serveurs
+                web doivent accéder simultanément à une base de données cohérente. Contrairement à SQLite,
+                il gère des centaines de connexions distantes. Contrairement à MongoDB,
+                il excelle dans les jointures entre tables complexes.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Fiabilité absolue (ACID)</li>
+                        <li>Énorme communauté</li>
+                        <li>Outils d'administration puissants</li>
+                        <li>Sécurité granulaire</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Contraintes</h4>
+                    <ul>
+                        <li>Schéma rigide</li>
+                        <li>Modification lourde sur grosses bases</li>
+                        <li>Montée en charge horizontale complexe</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>Utilisation concrète & Exemples</h3>
+            <ul>
+                <li>Connexion via le port 3306 depuis PHP, Python ou Java.</li>
+                <li>Facebook, YouTube, WordPress, Booking.com.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>2. SQLite : La Base de Données Embarquée</h2>
+            <h3>Définition</h3>
+            <p>
+                SQLite est une bibliothèque logicielle qui implémente un moteur de base de données SQL sans serveur.
+                La base de données complète est stockée dans un unique fichier sur le disque.
+            </p>
+            <h3>Utilité</h3>
+            <p>
+                Il sert de stockage local. Il remplace avantageusement les fichiers texte ou CSV pour sauvegarder
+                des préférences, des caches ou des données utilisateur directement dans le logiciel ou le téléphone.
+            </p>
+            <h3>Pourquoi l'utiliser ?</h3>
+            <p>
+                Utilisez SQLite quand votre application doit être autonome ou fonctionner hors-ligne.
+                Contrairement à MySQL et MongoDB, il n'y a aucun serveur à installer.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Zéro configuration</li>
+                        <li>Très rapide en lecture locale</li>
+                        <li>Ultra léger</li>
+                        <li>Aucun coût maintenance</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Contraintes</h4>
+                    <ul>
+                        <li>Un seul processus peut écrire</li>
+                        <li>Déconseillé fort trafic</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>Utilisation concrète & Exemples</h3>
+            <ul>
+                <li>WhatsApp (historique messages)</li>
+                <li>Google Chrome (favoris)</li>
+                <li>Android & iOS</li>
+            </ul>
+        </section>
+        <section class="section">
+
+            <h2>3. MongoDB : La Flexibilité NoSQL</h2>
+
+            <h3>Définition</h3>
+
+            <p>
+
+                MongoDB est une base de données NoSQL orientée documents.
+                Au lieu de tables, elle stocke les données dans des collections JSON/BSON.
+
+            </p>
+
+            <h3>Utilité</h3>
+
+            <p>
+
+                Gestion des données non structurées ou évolutives.
+                Idéal pour Agile et Big Data.
+
+            </p>
+
+            <h3>Pourquoi l'utiliser ?</h3>
+
+            <p>
+
+                Utilisez MongoDB pour volumes massifs ou structures évolutives.
+                Ajout de champs sans arrêt de la base.
+
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h4>Avantages</h4>
+
+                    <ul>
+
+                        <li>Schéma flexible</li>
+                        <li>Haute disponibilité</li>
+                        <li>Sharding</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h4>Contraintes</h4>
+
+                    <ul>
+
+                        <li>Consomme plus RAM</li>
+                        <li>Relations difficiles</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <h3>Utilisation concrète & Exemples</h3>
+
+            <ul>
+
+                <li>Uber</li>
+                <li>eBay</li>
+                <li>Forbes</li>
+                <li>Electronic Arts</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- DEFINITIONS -->
+
+        <section class="section">
+
+            <h2>Définition des Termes</h2>
+
+            <div class="definition">
+
+                <h3>ACID</h3>
+
+                <ul>
+
+                    <li>Atomicité : Tout ou rien.</li>
+                    <li>Cohérence : Données propres.</li>
+                    <li>Isolation : Opérations séparées.</li>
+                    <li>Durabilité : Donnée définitive.</li>
+
+                </ul>
+
+                <h3>Sharding</h3>
+
+                <p>
+
+                    Découpage d'une base sur plusieurs serveurs pour la scalabilité horizontale.
+
+                </p>
+
+                <h3>Scalabilité</h3>
+
+                <p>
+
+                    Capacité d'une base à supporter plus d'utilisateurs ou de données.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            © Comparatif Bases de Données — MySQL | SQLite | MongoDB
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>
